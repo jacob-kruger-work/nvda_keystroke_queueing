@@ -36,13 +36,13 @@ By default, press NVDA+Shift+Q to bring up a list of configured command queues, 
 	# Author(s)
 	addon_author="Jacob Kruger <jacob.kruger.work@gmail.com>",
 	# URL for the add-on documentation support
-	addon_url=None,
+	addon_url="https://github.com/jacob-kruger-work/nvda_keystroke_queueing/",
 	# URL for the add-on repository where the source code can be found
-	addon_sourceURL=None,
+	addon_sourceURL="https://github.com/jacob-kruger-work/nvda_keystroke_queueing/",
 	# Documentation file name
-	addon_docFileName="readme.html",
+	addon_docFileName="readme.md",
 	# Minimum NVDA version supported
-	addon_minimumNVDAVersion="2024.1.0",
+	addon_minimumNVDAVersion="2025.3.0",
 	# Last NVDA version supported/tested
 	addon_lastTestedNVDAVersion="2026.1.0",
 	# Add-on update channel (default is None, denoting stable releases,
