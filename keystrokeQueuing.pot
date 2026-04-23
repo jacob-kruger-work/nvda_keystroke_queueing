@@ -1,0 +1,120 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: 'keystrokeQueuing' '1.0.0'\n"
+"Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
+"POT-Creation-Date: 2026-04-23 07:59+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Translators: Title of the settings panel in NVDA preferences
+#. Translators: Category for keystroke queuing commands in NVDA input gestures dialog
+#. Translators: Title of the queue selection dialog
+#. Translators: Category for keystroke queuing commands in NVDA input gestures dialog
+#. Add-on summary/title, usually the user visible name of the add-on
+#. Translators: Summary/title for this add-on
+#. to be shown on installation and add-on information found in add-on store
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:71
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:226
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:256
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:269
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:379 buildVars.py:21
+msgid "Keystroke Queuing"
+msgstr ""
+
+#. Translators: Error message when saving the config file fails
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:127
+#, python-format
+msgid ""
+"Failed to save configuration file:\n"
+"%s"
+msgstr ""
+
+#. Translators: Title of the error dialog
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:129
+msgid "Keystroke Queuing - Error"
+msgstr ""
+
+#. Translators: Description shown in NVDA input gestures dialog
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:228
+msgid ""
+"Show the list of configured keystroke queues and execute the selected one"
+msgstr ""
+
+#. Translators: Spoken when the config file could not be loaded
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:240
+#, python-format
+msgid "Keystroke Queuing error: %s"
+msgstr ""
+
+#. Translators: Spoken when no command queues are configured
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:245
+msgid "No command queues configured."
+msgstr ""
+
+#. Translators: Prompt inside the queue selection dialog
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:254
+msgid "Select a command queue to execute:"
+msgstr ""
+
+#. Translators: Description shown in NVDA input gestures dialog
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:271
+msgid "Reload the keystroke queuing configuration file"
+msgstr ""
+
+#. Translators: Spoken after a failed config reload
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:281
+#, python-format
+msgid "Keystroke Queuing: reload failed - %s"
+msgstr ""
+
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:285
+#, python-format
+msgid "Keystroke Queuing: reloaded %d command queue(s)."
+msgstr ""
+
+#. Translators: Spoken when a queue is selected (name of the queue)
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:302
+#, python-format
+msgid "Executing: %s"
+msgstr ""
+
+#. Translators: Spoken when queue execution finishes
+#: addon\globalPlugins\keystrokeQueuing\__init__.py:311
+msgid "Done."
+msgstr ""
+
+#. Add-on description
+#. Translators: Long description to be shown for this add-on on add-on information from add-on store
+#: buildVars.py:24
+msgid ""
+"Keystroke Queuing allows you to define named sequences of keystrokes, mouse "
+"actions, and text input in a configuration file, then execute them via just "
+"a couple of keystrokes.\n"
+"By default, press NVDA+Shift+Q to bring up a list of configured command "
+"queues, select one, hit enter and it will be announced and executed "
+"automatically."
+msgstr ""
+
+#. Brief changelog for this version
+#. Translators: what's new content for the add-on version to be shown in the add-on store
+#: buildVars.py:30
+msgid ""
+"Initial release for NVDA 2026.\n"
+"- Python 3.12 compatible.\n"
+"- 64-bit NVDA support.\n"
+"- Configurable keystroke queues via keystrokeQueuing.cfg.\n"
+"- Mouse move, click, double-click, text typing, and message display "
+"support.\n"
+"- Default hotkey: NVDA+Shift+Q."
+msgstr ""

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" type="text/css" href="../style.css" media="screen">
+<title>Keystroke Queuing 1.0.0</title>
+</head>
+<body>
+<h1>Keystroke Queuing</h1>
+<h2>Summary</h2>
+<p>Keystroke Queuing is an NVDA add-on that lets you define named sequences of keystrokes, mouse actions, and text input in a simple configuration file, then execute any sequence with just a couple of keystrokes.</p>
+<h2>Requirements</h2>
+<ul>
+<li>NVDA 2024.1 or later (tested up to NVDA 2026.1, 64-bit)</li>
+<li>Python 3.12+ (bundled with NVDA 2026)</li>
+</ul>
+<h2>Installation</h2>
+<ol>
+<li>Download the <code>.nvda-addon</code> file.</li>
+<li>Open it with NVDA (double-click or use <em>Tools → Manage add-ons → Install</em>).</li>
+<li>Restart NVDA when prompted.</li>
+</ol>
+<p>On first install the default <code>keystrokeQueuing.cfg</code> is copied to your NVDA user configuration directory so you can customise it.</p>
+<h2>Usage</h2>
+<h3>Default Keyboard Shortcuts</h3>
+<p>| Shortcut | Action |
+|---|---|
+| <code>NVDA+Shift+Q</code> | Open the command queue selection dialog |
+| <code>NVDA+Control+Shift+Q</code> | Reload the configuration file |</p>
+<h3>Selecting and Executing a Queue</h3>
+<ol>
+<li>Press <strong>NVDA+Shift+Q</strong>.</li>
+<li>A dialog appears listing all configured command queues by name.</li>
+<li>Select a queue and press <strong>Enter</strong> (or click OK).</li>
+<li>NVDA announces the queue name and executes each step in sequence.</li>
+<li>When finished, NVDA announces "Done."</li>
+</ol>
+<h3>Settings Panel</h3>
+<p>You can edit the configuration directly from within NVDA:</p>
+<ol>
+<li>Go to <strong>NVDA → Preferences → Settings</strong>.</li>
+<li>Select the <strong>Keystroke Queuing</strong> category in the left-hand list.</li>
+<li>The panel displays a text editor pre-loaded with your current <code>keystrokeQueuing.cfg</code> content.</li>
+<li>Edit the commands as needed (the format is described below).</li>
+<li>Press <strong>OK</strong> or <strong>Apply</strong> to save. The configuration is written to your NVDA user configuration directory and automatically reloaded — no restart required.</li>
+</ol>
+<h3>Configuration File</h3>
+<p>The configuration lives in <code>keystrokeQueuing.cfg</code>. On installation it is copied to your NVDA user configuration directory (typically <code>%APPDATA%\nvda\</code>). If the file is not found there, the add-on falls back to the default copy bundled inside the add-on. You can edit this file manually or use the built-in Settings panel described above.</p>
+<h4>Format</h4>
+<p>```</p>
+<h1>Lines starting with # are comments</h1>
+<p>queueName=step1|delay1||step2|delay2||step3|delay3
+```</p>
+<p>Each queue is a single line. The <strong>name</strong> (before <code>=</code>) is what appears in the selection dialog. The <strong>value</strong> (after <code>=</code>) is a <code>||</code>-separated list of steps. Each step is <code>action|delay</code> where delay is in seconds.</p>
+<h4>Supported Step Types</h4>
+<p>| Syntax | Description |
+|---|---|
+| <code>keystroke\|delay</code> | Emulate a keyboard shortcut, e.g. <code>control+v\|0.2</code> |
+| <code>`text`\|delay</code> | Type literal text character by character |
+| <code>mouseMoveX*Y\|delay</code> | Move mouse to absolute position (e.g. <code>mouseMove100*200</code>) |
+| <code>mouseMove+X*-Y\|delay</code> | Move mouse relative to current position |
+| <code>mouseClick\|delay</code> | Left-click at current mouse position |
+| <code>mouseDoubleClick\|delay</code> | Double-click at current mouse position |
+| <code>tellMe:message\|delay</code> | Show a message box with the given text |</p>
+<h4>Example Configuration</h4>
+<p>```ini</p>
+<h1>Type "title of window is" then press Insert+T to read the window title</h1>
+<p>title=<code>title of window is</code>|0.2||insert+t|0.0</p>
+<h1>Open Firefox via the Run dialog</h1>
+<p>firefox=windows+r|0.2||<code>firefox</code>|0.2||enter|2.0||alt+d|0.2</p>
+<h1>Open Notepad, paste clipboard, open File menu</h1>
+<p>notepad=windows+r|0.5||<code>notepad</code>|0.2||enter|1.0||ctrl+v|0.2||alt+f|0.2</p>
+<h1>Open Notepad, type text, show a message</h1>
+<p>notepad2=windows+r|0.5||<code>notepad</code>|0.2||enter|1.0||<code>hello world</code>|0.5||tellMe:how are you today|0.5</p>
+<h1>Move mouse to (25, 25) and click</h1>
+<p>clickMouseOn25-25=mouseMove25*25|0.5||mouseClick|0.2</p>
+<h1>Show desktop and double-click at a specific position</h1>
+<p>doubleClickThisPC=windows+m|0.2||mouseMove39*139|0.2||mouseDoubleClick|0.1
+```</p>
+<h2>Building from Source</h2>
+<h3>Prerequisites</h3>
+<ul>
+<li>Python 3.12+</li>
+<li><a href="https://scons.org/">SCons</a> (<code>pip install scons</code>)</li>
+<li>Gettext tools (for translations, optional)</li>
+</ul>
+<h3>Build</h3>
+<p><code>bash
+cd keystrokeQueuing
+scons</code></p>
+<p>This produces <code>keystrokeQueuing-1.0.0.nvda-addon</code> in the project root.</p>
+<h3>Quick Package (without SCons)</h3>
+<p>If you just want to create the <code>.nvda-addon</code> file manually:</p>
+<p><code>bash
+cd keystrokeQueuing/addon
+zip -r ../keystrokeQueuing-1.0.0.nvda-addon . -x "*.pyc" "__pycache__/*"</code></p>
+<p>Or on Windows with PowerShell:</p>
+<p><code>powershell
+cd keystrokeQueuing\addon
+Compress-Archive -Path .\* -DestinationPath ..\keystrokeQueuing-1.0.0.nvda-addon</code></p>
+<p>Rename the <code>.zip</code> extension to <code>.nvda-addon</code> if your archive tool adds it.</p>
+<h2>Changes</h2>
+<h3>1.1.0</h3>
+<ul>
+<li>Added a <strong>Settings panel</strong> under NVDA → Preferences → Settings for editing the configuration file from within the NVDA GUI.</li>
+<li>Saving from the settings panel automatically reloads the configuration without restarting NVDA.</li>
+</ul>
+<h3>1.0.0</h3>
+<ul>
+<li>Initial release for NVDA 2026.</li>
+<li>Python 3.12 compatible, 64-bit support.</li>
+<li>Configurable keystroke queues via <code>keystrokeQueuing.cfg</code>.</li>
+<li>Mouse move, click, double-click, text typing, and message display support.</li>
+<li>Default hotkey: NVDA+Shift+Q.</li>
+<li>Reload config hotkey: NVDA+Control+Shift+Q.</li>
+</ul>
+<h2>License</h2>
+<p>This add-on is licensed under the GNU General Public License version 2.
+See <a href="COPYING.txt">COPYING.txt</a> for the full license text.</p>
+</body>
+</html>
