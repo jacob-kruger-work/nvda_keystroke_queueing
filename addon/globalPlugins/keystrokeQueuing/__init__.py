@@ -60,12 +60,12 @@ def _get_config_path() -> Path:
 
 
 # ------------------------------------------------------------------
-# Settings panel for NVDA ? Preferences ? Settings
+# Settings panel for NVDA → Preferences → Settings
 # ------------------------------------------------------------------
 
 
 class KeystrokeQueuingSettingsPanel(gui.settingsDialogs.SettingsPanel):
-    """Panel shown under NVDA ? Preferences ? Settings for editing the cfg file."""
+    """Panel shown under NVDA → Preferences → Settings for editing the cfg file."""
 
     # Translators: Title of the settings panel in NVDA preferences
     title = _("Keystroke Queuing")
@@ -126,7 +126,7 @@ class KeystrokeQueuingSettingsPanel(gui.settingsDialogs.SettingsPanel):
                 # Translators: Error message when saving the config file fails
                 _("Failed to save configuration file:\n%s") % exc,
                 # Translators: Title of the error dialog
-                _("Keystroke Queuing - Error"),
+                _("Keystroke Queuing — Error"),
                 wx.OK | wx.ICON_ERROR,
             )
             return
@@ -278,7 +278,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         self._load_config()
         if self._load_error:
             # Translators: Spoken after a failed config reload
-            ui.message(_("Keystroke Queuing: reload failed - %s") % self._load_error)
+            ui.message(_("Keystroke Queuing: reload failed — %s") % self._load_error)
         else:
             # Translators: Spoken after a successful config reload
             ui.message(
