@@ -363,7 +363,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         if keystroke == "mouseDoubleClick":
             import winUser
 
-            for _ in range(2):
+            for clickIndex in range(2):
                 winUser.mouse_event(winUser.MOUSEEVENTF_LEFTDOWN, 0, 0, None, None)
                 winUser.mouse_event(winUser.MOUSEEVENTF_LEFTUP, 0, 0, None, None)
             time.sleep(delay)
